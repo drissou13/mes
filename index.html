@@ -45,6 +45,8 @@ button.opt.ok{border-color:var(--ok);background:rgba(31,157,85,.15)}
 input,textarea,select{font-size:16px;font-family:inherit;width:100%;padding:11px;border-radius:8px;border:2px solid var(--mu);background:var(--card);color:var(--tx)}
 input[type="range"]{padding:6px 0;border:0;background:transparent;accent-color:var(--ac);min-height:40px}
 #pm{opacity:.25;cursor:pointer;font-size:.82rem;letter-spacing:.2em;border:1px dashed var(--mu);padding:6px 10px;border-radius:6px;display:inline-block}
+.gh-link{color:var(--mu);font-size:.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:4px;padding:6px 2px}
+.gh-link:hover{color:var(--ac);text-decoration:underline}
 @media (max-width:420px){
   .card{padding:12px}
   .row button{flex:1 1 auto}
@@ -110,7 +112,7 @@ function hub() {
   if (S.egg) {
     h += '<div class="card">🏅 Badge « Plexi » débloqué : tu connais ton PMMA !</div>';
   }
-  h += '<p style="text-align:right;margin:20px 0 0"><span id="pm">PMMA</span></p>';
+  h += '<div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 0;gap:12px"><a class="gh-link" href="https://drissou13.github.io/" target="_blank" rel="noopener noreferrer">🔗 drissou13.github.io</a><span id="pm">PMMA</span></div>';
 
   app.innerHTML = h;
   const routes = { a: weed, b: neon, c: cage, d: quiz };
@@ -140,14 +142,14 @@ function weed() {
       if (r >= 1 && r <= 7 && c >= 1) {
         const i = Math.floor((c - 1) / 6);
         const x = (c - 1) % 6;
-        if (x < 5 && i < 4 && F[w[i]][r - 1][x] === "1") L = 1;
+        if (x < 5 && i < w.length && F[w[i]][r - 1][x] === "1") L = 1;
       }
       if (!L) left++;
       g += '<i data-l="' + L + '"></i>';
     }
   }
 
-  app.innerHTML = '<div class="card">' + BK + '<h3>✂️ Échenillage</h3><p>Le plotter a découpé « OPEN » dans l’adhésif. Avec le cutter , <b>glisse sur les chutes</b> (zone foncée) pour les retirer. Ne touche pas aux lettres (zone claire) !</p><div class="gr" id="gr" style="grid-template-columns:repeat(' + C + ',1fr)">' + g + '</div><div class="msg" id="m">Chutes restantes : ' + left + "</div></div>";
+  app.innerHTML = '<div class="card">' + BK + '<h3>✂️ Échenillage</h3><p>Le plotter a découpé « ' + w + ' » dans l’adhésif. Avec le cutter 🔪 / crochet 🪝, <b>glisse sur les chutes</b> (zone foncée) pour les retirer. Ne touche pas aux lettres (zone claire) !</p><div class="gr" id="gr" style="grid-template-columns:repeat(' + C + ',1fr)">' + g + '</div><div class="msg" id="m">Chutes restantes : ' + left + "</div></div>";
 
   let dn = false;
   const gr = $("gr");
@@ -197,7 +199,7 @@ function weed() {
 
   function done() {
     const p = Math.max(0, 100 - err * 8);
-    gr.insertAdjacentHTML("afterend", '<div class="glass" style="color:#ef4a67;font-size:2.4rem">OPEN</div>');
+    gr.insertAdjacentHTML("afterend", '<div class="glass" style="color:#ef4a67;font-size:2.4rem">' + w + "</div>");
     fin("a", p, "✅ Échenillage terminé, papier de transfert posé sur la vitre ! Lettres abîmées : " + err + ".");
   }
 }
@@ -448,4 +450,77 @@ const LV = ["Non acquis", "En cours", "Acquis", "Maîtrisé"];
 function ccf() {
   cancelAnimationFrame(raf);
   const f = (v) => (v === null ? "non passé" : v + "/100");
-  let h = '<div class="card">' + BK + '<h3>📋 Mode CCF</h3><p>Tu es l’évaluateur : c’est toi qui notes. Fais passer les ateliers au candidat, puis remplis la grille.</p><input id="cn" aria-label="Nom du candidat" placeholder="Nom du candidat" style="margin-bottom:8px"><input id="ce" aria-label="Évaluateur" placeholder="Évaluateur" style="margin-bottom:8px"><p><b>Résultats en jeu</b> : signalétique ' + f(S.a) + " · soufflage " + f(S.b) + " · cage " + f(S.c) + " · quiz tension " + f(S.d) + " · question du prof (PM
+  let h = '<div class="card">' + BK + '<h3>📋 Mode CCF</h3><p>Tu es l’évaluateur : c’est toi qui notes. Fais passer les ateliers au candidat, puis remplis la grille.</p><input id="cn" aria-label="Nom du candidat" placeholder="Nom du candidat" style="margin-bottom:8px"><input id="ce" aria-label="Évaluateur" placeholder="Évaluateur" style="margin-bottom:8px"><p><b>Résultats en jeu</b> : signalétique ' + f(S.a) + " · soufflage " + f(S.b) + " · cage " + f(S.c) + " · quiz tension " + f(S.d) + " · question du prof (PMMA) : " + (S.egg ? "réussie ✔" : "non réussie") + "</p><h4>Grille d’évaluation</h4>";
+  CR.forEach((c, i) => {
+    h += '<p style="margin:10px 0 4px"><label for="q' + i + '">' + (i + 1) + ". " + c + '</label></p><select id="q' + i + '">' + LV.map((l, j) => '<option value="' + j + '">' + l + "</option>").join("") + "</select>";
+  });
+  h += '<p style="margin:12px 0 4px"><label for="co">Observations</label></p><textarea id="co" rows="3"></textarea><div class="row"><button type="button" id="cb">Calculer la note</button></div><div class="msg" id="m"></div></div>';
+  app.innerHTML = h;
+
+  $("cb").onclick = () => {
+    let t = 0, l = "";
+    CR.forEach((c, i) => {
+      const v = +$("q" + i).value;
+      t += v;
+      l += (i + 1) + ". " + c + " : " + LV[v] + "\n";
+    });
+    const note = Math.round((t / (CR.length * 3)) * 200) / 10;
+    const bilan = "CCF – Enseigne et signalétique\nCandidat : " + ($("cn").value.trim() || "—") + "\nÉvaluateur : " + ($("ce").value.trim() || "—") + "\n\n" + l + "\nJeu : signalétique " + f(S.a) + ", soufflage " + f(S.b) + ", cage " + f(S.c) + ", quiz tension " + f(S.d) + ", PMMA " + (S.egg ? "ok" : "non") + "\nObservations : " + ($("co").value.trim() || "—") + "\n\nNOTE : " + note + "/20";
+
+    $("m").innerHTML = '<b>Note : ' + note + '/20</b><br><textarea id="bi" rows="9" readonly aria-label="Bilan CCF" style="margin-top:8px">' + bilan.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</textarea><div class="row"><button type="button" id="cp">Copier le bilan</button></div>';
+    $("cp").onclick = function () {
+      const btn = this;
+      const x = $("bi");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(bilan).then(() => {
+          btn.textContent = "Copié ✔";
+        }).catch(() => {
+          x.select();
+          try { document.execCommand("copy"); btn.textContent = "Copié ✔"; } catch (_) {}
+        });
+      } else {
+        x.select();
+        try { document.execCommand("copy"); btn.textContent = "Copié ✔"; } catch (_) {}
+      }
+    };
+  };
+}
+
+/* ---------- Easter egg : le prof ---------- */
+function prof() {
+  const d = document.createElement("div");
+  d.className = "ov";
+  d.innerHTML = '<div class="card" style="max-width:420px;width:100%"><div class="big">👨‍🏫</div><p><b>Le prof :</b> « Tiens, un élève dans l’atelier ! Dites-moi, que signifie <b>PMMA</b> ? »</p><input id="pa" aria-label="Réponse sur le PMMA" placeholder="Ta réponse…" autocomplete="off"><div class="msg" id="pt"></div><div class="row"><button type="button" id="pv">Répondre</button><button type="button" class="ghost" id="px">Fuir</button></div></div>';
+  document.body.appendChild(d);
+  const pa = $("pa");
+  pa.focus();
+
+  function chk() {
+    const n = pa.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const t = $("pt");
+    if (/methacrylate/.test(n)) {
+      S.egg = true;
+      t.innerHTML = "🎉 « Exactement ! <b>Polyméthacrylate de méthyle</b>, c’est l’acrylique, aussi appelé plexiglas. Dix sur dix ! »";
+      $("pv").style.display = "none";
+      $("px").textContent = "Merci, monsieur";
+    } else if (/acryl|plexi/.test(n)) {
+      t.textContent = "🤔 « Oui, c’est de l’acrylique… mais je veux le nom complet : poly… quoi ? »";
+    } else {
+      t.textContent = "😠 « Révisez votre cours, jeune apprenti ! Indice : c’est le plexiglas. »";
+    }
+  }
+
+  $("pv").onclick = chk;
+  pa.onkeydown = (e) => {
+    if (e.key === "Enter") chk();
+  };
+  $("px").onclick = () => {
+    d.remove();
+    hub();
+  };
+}
+
+hub();
+</script>
+</body>
+</html>
