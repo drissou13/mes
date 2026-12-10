@@ -3,31 +3,30 @@
 <head>
 <meta charset="utf-8">
 <title>Atelier Enseigne &amp; Néon</title>
-<meta name="claude:search" content="Jeu en français sur les métiers de l’enseigne et de la signalétique. Trois ateliers : échenillage d’adhésif vinyle, soufflage et cintrage de tubes néon, et cage de test haute tension. Un easter egg caché met en scène un professeur qui interroge sur le sigle PMMA (acrylique).">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#eef3f7;--card:#fff;--tx:#17232e;--mu:#5c6b78;--ac:#0e8fb3;--ok:#1f9d55;--ko:#d6403a;--gl:rgba(120,200,225,.35)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1820;--card:#18242e;--tx:#e8f0f5;--mu:#94a5b3;--ac:#3fc1e6;--gl:rgba(90,180,210,.28)}}
 :root[data-theme="dark"]{--bg:#0f1820;--card:#18242e;--tx:#e8f0f5;--mu:#94a5b3;--ac:#3fc1e6;--gl:rgba(90,180,210,.28)}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100dvh;display:flex;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(20px + env(safe-area-inset-bottom,0px))}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100dvh;display:flex;justify-content:center;padding:14px}
 main{width:100%;max-width:640px}
 h1{font-size:1.25rem;margin:0 0 4px}
 h3{margin:10px 0 6px;font-size:1.08rem}
 .sub{color:var(--mu);font-size:.88rem;margin:0 0 12px}
 .card{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 2px 12px rgba(0,0,0,.12);margin-bottom:12px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:12px 14px;min-height:44px;background:var(--ac);color:#fff;font-weight:600;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:12px 14px;min-height:44px;background:var(--ac);color:#fff;font-weight:600;touch-action:manipulation}
 button:disabled{opacity:.35;cursor:default}
-button.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--tx);border:2px solid var(--mu);margin:8px 0;font-weight:500;user-select:auto;-webkit-user-select:auto}
+button.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--tx);border:2px solid var(--mu);margin:8px 0;font-weight:500}
 button.opt:hover{border-color:var(--ac)}
 button.opt.ok{border-color:var(--ok);background:rgba(31,157,85,.15)}
 .ghost{background:transparent;color:var(--mu);border:1px solid var(--mu)}
 .msg{min-height:1.4em;margin:10px 0;font-size:.94rem;line-height:1.4}
 .big{font-size:2.2rem;text-align:center}
 .glass{height:92px;border-radius:8px;border:2px solid rgba(255,255,255,.7);background:linear-gradient(115deg,var(--gl),rgba(255,255,255,.15) 40%,var(--gl) 60%,rgba(255,255,255,.1));display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.12em;margin:10px 0}
-.gr{display:grid;gap:2px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;margin:10px 0;padding:4px;background:rgba(0,0,0,.12);border-radius:8px}
+.gr{display:grid;gap:2px;touch-action:none;user-select:none;-webkit-user-select:none;margin:10px 0;padding:4px;background:rgba(0,0,0,.12);border-radius:8px}
 .gr i{aspect-ratio:1;background:#b5223a;border-radius:2px;pointer-events:none}
 .gr i[data-l="1"]{background:#ef4a67}
 .gr i.p{background:rgba(160,200,220,.2)}
@@ -45,12 +44,8 @@ button.opt.ok{border-color:var(--ok);background:rgba(31,157,85,.15)}
 input,textarea,select{font-size:16px;font-family:inherit;width:100%;padding:11px;border-radius:8px;border:2px solid var(--mu);background:var(--card);color:var(--tx)}
 input[type="range"]{padding:6px 0;border:0;background:transparent;accent-color:var(--ac);min-height:40px}
 #pm{opacity:.25;cursor:pointer;font-size:.82rem;letter-spacing:.2em;border:1px dashed var(--mu);padding:6px 10px;border-radius:6px;display:inline-block}
-.gh-link{color:var(--mu);font-size:.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:4px;padding:6px 2px}
+.gh-link{color:var(--mu);font-size:.85rem;text-decoration:none;padding:6px 2px}
 .gh-link:hover{color:var(--ac);text-decoration:underline}
-@media (max-width:420px){
-  .card{padding:12px}
-  .row button{flex:1 1 auto}
-}
 </style>
 </head>
 <body>
@@ -63,25 +58,21 @@ input[type="range"]{padding:6px 0;border:0;background:transparent;accent-color:v
 const app = document.getElementById("app");
 const S = { a: null, b: null, c: null, d: null, egg: false };
 let raf = 0;
-
-function $(id) {
-  return document.getElementById(id);
-}
-
+const $ = (id) => document.getElementById(id);
 const BK = '<button type="button" class="ghost" onclick="hub()">← Retour à l’atelier</button>';
 
 function fin(k, p, txt) {
   S[k] = Math.max(S[k] ?? 0, p);
-  $("m").innerHTML = txt + ' <b>Score : ' + p + '/100</b><div class="row"><button type="button" onclick="hub()">Retour à l’atelier</button></div>';
+  $("m").innerHTML = txt + " <b>Score : " + p + '/100</b><div class="row"><button type="button" onclick="hub()">Retour à l’atelier</button></div>';
 }
 
 function shuffle(arr) {
-  const copy = arr.slice();
-  for (let i = copy.length - 1; i > 0; i--) {
+  const c = arr.slice();
+  for (let i = c.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+    [c[i], c[j]] = [c[j], c[i]];
   }
-  return copy;
+  return c;
 }
 
 function hub() {
@@ -95,35 +86,26 @@ function hub() {
     c: ["⚡ Cage de test néon", "Choisis le gaz, règle la tension, teste en sécurité"],
     d: ["🔌 Quiz tension : TBT · BT · HTA · HTB", "10 questions sur les domaines de tension et la sécurité"]
   };
-
   let h = '<div class="card"><p style="margin-top:0">Choisis un atelier :</p>';
   ks.forEach((k) => {
-    const scoreTxt = S[k] !== null ? " · meilleur score : " + S[k] + "/100" : "";
-    h += '<button type="button" class="opt" data-w="' + k + '"><b>' + D[k][0] + '</b><br><small>' + D[k][1] + scoreTxt + "</small></button>";
+    const sc = S[k] !== null ? " · meilleur score : " + S[k] + "/100" : "";
+    h += '<button type="button" class="opt" data-w="' + k + '"><b>' + D[k][0] + "</b><br><small>" + D[k][1] + sc + "</small></button>";
   });
   h += "</div>";
-
   if (all) {
     const st = avg >= 85 ? 3 : avg >= 60 ? 2 : 1;
     h += '<div class="card"><div class="big">' + "⭐".repeat(st) + "☆".repeat(3 - st) + '</div><p style="text-align:center;margin-bottom:0">Moyenne des ateliers : <b>' + avg + "/100</b></p></div>";
   }
-
   h += '<div class="card"><button type="button" class="opt" id="ccf" style="margin:0"><b>📋 Mode CCF</b><br><small>Évaluation du candidat : grille, observations, note sur 20</small></button></div>';
-  if (S.egg) {
-    h += '<div class="card">🏅 Badge « Plexi » débloqué : tu connais ton PMMA !</div>';
-  }
+  if (S.egg) h += '<div class="card">🏅 Badge « Plexi » débloqué : tu connais ton PMMA !</div>';
   h += '<div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 0;gap:12px"><a class="gh-link" href="https://drissou13.github.io/" target="_blank" rel="noopener noreferrer">🔗 drissou13.github.io</a><span id="pm">PMMA</span></div>';
-
   app.innerHTML = h;
   const routes = { a: weed, b: neon, c: cage, d: quiz };
-  app.querySelectorAll("[data-w]").forEach((b) => {
-    b.onclick = () => routes[b.dataset.w]();
-  });
+  app.querySelectorAll("[data-w]").forEach((b) => { b.onclick = () => routes[b.dataset.w](); });
   $("pm").onclick = prof;
   $("ccf").onclick = ccf;
 }
 
-/* ---------- Atelier signalétique : échenillage ---------- */
 const F = {
   O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
   P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
@@ -135,392 +117,41 @@ function weed() {
   cancelAnimationFrame(raf);
   const w = "OPEN", C = 25, R = 9;
   let left = 0, err = 0, g = "";
-
-  for (let r = 0; r < R; r++) {
-    for (let c = 0; c < C; c++) {
-      let L = 0;
-      if (r >= 1 && r <= 7 && c >= 1) {
-        const i = Math.floor((c - 1) / 6);
-        const x = (c - 1) % 6;
-        if (x < 5 && i < w.length && F[w[i]][r - 1][x] === "1") L = 1;
-      }
-      if (!L) left++;
-      g += '<i data-l="' + L + '"></i>';
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+    let L = 0;
+    if (r >= 1 && r <= 7 && c >= 1) {
+      const i = Math.floor((c - 1) / 6), x = (c - 1) % 6;
+      if (x < 5 && i < w.length && F[w[i]][r - 1][x] === "1") L = 1;
     }
+    if (!L) left++;
+    g += '<i data-l="' + L + '"></i>';
   }
-
   app.innerHTML = '<div class="card">' + BK + '<h3>✂️ Échenillage</h3><p>Le plotter a découpé « ' + w + ' » dans l’adhésif. Avec le cutter 🔪 / crochet 🪝, <b>glisse sur les chutes</b> (zone foncée) pour les retirer. Ne touche pas aux lettres (zone claire) !</p><div class="gr" id="gr" style="grid-template-columns:repeat(' + C + ',1fr)">' + g + '</div><div class="msg" id="m">Chutes restantes : ' + left + "</div></div>";
-
   let dn = false;
-  const gr = $("gr");
-  const cells = Array.from(gr.children);
-
-  function hitAt(clientX, clientY) {
+  const gr = $("gr"), cells = Array.from(gr.children);
+  function hitAt(cx, cy) {
     const rect = gr.getBoundingClientRect();
-    if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return;
-    const col = Math.min(C - 1, Math.max(0, Math.floor(((clientX - rect.left) / rect.width) * C)));
-    const row = Math.min(R - 1, Math.max(0, Math.floor(((clientY - rect.top) / rect.height) * R)));
+    if (cx < rect.left || cx > rect.right || cy < rect.top || cy > rect.bottom) return;
+    const col = Math.min(C - 1, Math.max(0, Math.floor(((cx - rect.left) / rect.width) * C)));
+    const row = Math.min(R - 1, Math.max(0, Math.floor(((cy - rect.top) / rect.height) * R)));
     const el = cells[row * C + col];
     if (!el || el.className) return;
-    if (el.dataset.l === "0") {
-      el.className = "p";
-      left--;
-    } else {
-      el.className = "t";
-      err++;
-    }
+    if (el.dataset.l === "0") { el.className = "p"; left--; } else { el.className = "t"; err++; }
     if (left === 0) {
       dn = false;
-      done();
-    } else {
-      $("m").textContent = "Chutes restantes : " + left + " · Lettres abîmées : " + err;
-    }
+      gr.insertAdjacentHTML("afterend", '<div class="glass" style="color:#ef4a67;font-size:2.4rem">' + w + "</div>");
+      fin("a", Math.max(0, 100 - err * 8), "✅ Échenillage terminé ! Lettres abîmées : " + err + ".");
+    } else $("m").textContent = "Chutes restantes : " + left + " · Lettres abîmées : " + err;
   }
-
-  function handleMove(e) {
-    if (!dn) return;
-    if (e.pointerType === "mouse" && e.buttons === 0) {
-      dn = false;
-      return;
-    }
-    hitAt(e.clientX, e.clientY);
-  }
-
-  gr.onpointerdown = (e) => {
-    e.preventDefault();
-    dn = true;
-    try { gr.setPointerCapture(e.pointerId); } catch (_) {}
-    hitAt(e.clientX, e.clientY);
-  };
-  gr.onpointermove = handleMove;
-  gr.onpointerup = gr.onpointercancel = () => {
-    dn = false;
-  };
-
-  function done() {
-    const p = Math.max(0, 100 - err * 8);
-    gr.insertAdjacentHTML("afterend", '<div class="glass" style="color:#ef4a67;font-size:2.4rem">' + w + "</div>");
-    fin("a", p, "✅ Échenillage terminé, papier de transfert posé sur la vitre ! Lettres abîmées : " + err + ".");
-  }
+  gr.onpointerdown = (e) => { e.preventDefault(); dn = true; try { gr.setPointerCapture(e.pointerId); } catch (_) {} hitAt(e.clientX, e.clientY); };
+  gr.onpointermove = (e) => { if (!dn) return; if (e.pointerType === "mouse" && e.buttons === 0) { dn = false; return; } hitAt(e.clientX, e.clientY); };
+  gr.onpointerup = gr.onpointercancel = () => { dn = false; };
 }
 
-/* ---------- Atelier soufflage néon ---------- */
 function neon() {
   cancelAnimationFrame(raf);
   const P = [[15, 95], [15, 25], [60, 25], [60, 95], [105, 95], [105, 25]];
   let k = 0, T = 20, heat = false, er = 0, pr = 0;
   const t0 = performance.now();
-  let lt = t0;
-
-  app.innerHTML = '<div class="card">' + BK + '<h3>🔥 Soufflage néon · mode facile</h3><p>Maintiens <b>Chauffer</b> jusqu’à la zone verte (rouge cerise, 550–850 °C), puis <b>Cintrer</b>. Ensuite, <b>souffle</b> quand le curseur est dans la zone verte pour garder le diamètre du tube.</p><svg id="sv" viewBox="0 0 120 110" style="width:100%;max-height:220px;background:#0c1118;border-radius:10px"><polyline id="pl" fill="none" stroke="#9fd3e6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle id="fl" r="6"/></svg><small>Température</small><div class="g"><div class="z" style="left:55%;width:30%"></div><div class="c" id="tc"></div></div><small>Pression de soufflage</small><div class="g"><div class="z" style="left:30%;width:40%"></div><div class="c" id="pc"></div></div><div class="msg" id="m">Cintrage 1/4</div><div class="row"><button type="button" id="hb">🔥 Chauffer (maintenir)</button><button type="button" id="bd">↪ Cintrer</button><button type="button" id="bl" disabled>💨 Souffler</button></div></div>';
-
-  const hb = $("hb"), bd = $("bd"), bl = $("bl");
-
-  function draw() {
-    $("pl").setAttribute("points", P.slice(0, k + 2).join(" "));
-    const q = P[Math.min(k + 1, 5)];
-    $("fl").setAttribute("cx", q[0]);
-    $("fl").setAttribute("cy", q[1]);
-  }
-
-  function loop(t) {
-    const dt = Math.min(0.1, (t - lt) / 1000);
-    lt = t;
-    T = Math.min(1000, Math.max(20, T + (heat ? 260 : -90) * dt));
-    $("tc").style.left = T / 10 + "%";
-    const h = Math.max(0, (T - 300) / 700);
-    $("fl").setAttribute("fill", T < 300 ? "#445" : "hsl(" + (25 + h * 20) + ",100%," + (35 + h * 45) + "%)");
-    const p2 = ((t - t0) / 1000 * 0.7) % 2;
-    pr = (p2 < 1 ? p2 : 2 - p2) * 100;
-    $("pc").style.left = pr + "%";
-    raf = requestAnimationFrame(loop);
-  }
-
-  draw();
-  raf = requestAnimationFrame(loop);
-
-  hb.onpointerdown = (e) => {
-    e.preventDefault();
-    heat = true;
-    try { hb.setPointerCapture(e.pointerId); } catch (_) {}
-  };
-  hb.onpointerup = hb.onpointercancel = () => {
-    heat = false;
-  };
-  hb.oncontextmenu = (e) => e.preventDefault();
-
-  let bm = "";
-  bd.onclick = () => {
-    if (T < 500) {
-      er++;
-      $("m").textContent = "❄️ Trop froid : chauffe encore un peu, puis réessaie.";
-      return;
-    }
-    if (T > 900) {
-      er++;
-      $("m").textContent = "🔥 Un peu trop chaud : laisse refroidir et réessaie.";
-      return;
-    }
-    heat = false;
-    bm = "👌 Cintrage propre !";
-    $("m").textContent = bm + " Maintenant, souffle.";
-    bd.disabled = hb.disabled = true;
-    bl.disabled = false;
-  };
-
-  bl.onclick = () => {
-    const ok = pr >= 30 && pr <= 70;
-    if (!ok) {
-      er++;
-      $("m").textContent = "💨 Pas tout à fait : souffle quand le curseur est dans la zone verte.";
-      return;
-    }
-    k++;
-    bm += " Soufflage réussi 💨";
-    if (k === 4) {
-      cancelAnimationFrame(raf);
-      draw();
-      $("fl").setAttribute("r", 0);
-      bl.disabled = true;
-      fin("b", Math.max(50, 100 - er * 5), "🏁 Ton tube néon est cintré ! " + bm);
-    } else {
-      draw();
-      $("m").textContent = bm + " · Cintrage " + (k + 1) + "/4";
-      bd.disabled = hb.disabled = false;
-      bl.disabled = true;
-    }
-  };
-}
-
-/* ---------- Cage de test néon ---------- */
-const G = [
-  { n: "Néon pur", c: "#ff4a1f", l: "rouge-orangé" },
-  { n: "Argon + mercure", c: "#4d78ff", l: "bleu" },
-  { n: "Argon + mercure, tube poudré vert", c: "#35e070", l: "vert" },
-  { n: "Hélium", c: "#ffd2b8", l: "rose pâle" }
-];
-
-function cage() {
-  cancelAnimationFrame(raf);
-  const R = [
-    { w: "rouge", g: 0, m: 1, a: "Enseigne de bar" },
-    { w: "bleu", g: 1, m: 1.5, a: "Logo d’une boutique" },
-    { w: "vert", g: 2, m: 2, a: "Croix de pharmacie" }
-  ];
-  let n = 0, sc = 0;
-
-  function rd() {
-    const r = R[n];
-    let sel = -1, open = true;
-    let h = '<div class="card">' + BK + '<h3>⚡ Cage de test · tube ' + (n + 1) + "/3</h3><p><b>" + r.a + "</b> : le client veut du <b>" + r.w + "</b>. Tube de <b>" + r.m + " m</b>. Règle de l’atelier : environ 5 kV par mètre de tube (± 2 kV).</p><div class="cage open" id="cg"><svg viewBox="0 0 120 50"><path id="tb" d="M10 40H40V10H80V40H110" fill="none" stroke="#556" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bars"></div></div>';
-    G.forEach((g, i) => {
-      h += '<button type="button" class="opt" data-g="' + i + '">' + g.n + "</button>";
-    });
-    h += '<label for="rg">Tension : <b id="kv">8</b> kV</label><input type="range" id="rg" min="2" max="16" value="8"><div class="msg" id="m"></div><div class="row"><button type="button" id="dr">🚪 Fermer la cage</button><button type="button" id="on">⚡ Allumer</button></div></div>';
-    app.innerHTML = h;
-
-    const bs = app.querySelectorAll("[data-g]");
-    bs.forEach((b) => {
-      b.onclick = () => {
-        sel = +b.dataset.g;
-        bs.forEach((x) => x.classList.remove("ok"));
-        b.classList.add("ok");
-      };
-    });
-
-    $("rg").oninput = function () {
-      $("kv").textContent = this.value;
-    };
-
-    $("dr").onclick = function () {
-      open = !open;
-      $("cg").classList.toggle("open", open);
-      this.textContent = open ? "🚪 Fermer la cage" : "🚪 Ouvrir la cage";
-    };
-
-    $("on").onclick = () => {
-      const m = $("m"), tb = $("tb");
-      if (sel < 0) {
-        m.textContent = "Choisis d’abord un gaz.";
-        return;
-      }
-      if (open) {
-        m.textContent = "🚨 Cage ouverte : haute tension ! Ferme d’abord la cage avant d’allumer.";
-        return;
-      }
-      const kv = +$("rg").value;
-      const tg = 5 * r.m;
-      const vok = Math.abs(kv - tg) <= 2;
-      const gok = sel === r.g;
-      const pts = (gok ? 50 : 0) + (vok ? 50 : 0);
-      const col = G[sel].c;
-
-      tb.setAttribute("stroke", col);
-      tb.style.filter = "drop-shadow(0 0 4px " + col + ") drop-shadow(0 0 12px " + col + ")";
-      const t = kv < tg - 2
-        ? "Le tube clignote : tension trop faible."
-        : kv > tg + 2
-          ? "Surchauffe des électrodes : tension trop forte !"
-          : "Tension correcte ✔";
-      if (kv < tg - 2) tb.classList.add("flick");
-
-      m.textContent = t + " " + (gok ? "Couleur " + r.w + " obtenue ✔" : "Couleur obtenue : " + G[sel].l + " (le client voulait " + r.w + ").") + " (+" + pts + ")";
-      sc += pts;
-      n++;
-      $("on").disabled = $("dr").disabled = true;
-
-      if (n < 3) {
-        m.insertAdjacentHTML("beforeend", '<div class="row"><button type="button" id="nx">Tube suivant</button></div>');
-        $("nx").onclick = rd;
-      } else {
-        fin("c", Math.round(sc / 3), "🏁 Tous les tubes sont testés.");
-      }
-    };
-  }
-  rd();
-}
-
-/* ---------- Quiz tension ---------- */
-const QZ = [
-  ["Que signifie TBT ?", ["Très basse tension", "Tension de bord de tube", "Transformateur basse tension", "Tension basse thermique"], "TBT = très basse tension, le domaine le moins dangereux."],
-  ["En courant alternatif, la TBT va jusqu’à :", ["50 V", "230 V", "500 V", "1 000 V"], "En alternatif, la TBT va jusqu’à 50 V (120 V en continu)."],
-  ["En courant alternatif, la basse tension (BT) couvre :", ["de 50 V à 1 000 V", "de 0 à 12 V", "de 1 000 V à 50 000 V", "au-dessus de 50 000 V"], "BT : de 50 à 1 000 V en alternatif (BTA jusqu’à 500 V, BTB au-delà)."],
-  ["Une prise de courant 230 V relève du domaine :", ["BT", "TBT", "HT", "THT"], "230 V alternatif, c’est de la basse tension (BT)."],
-  ["À partir de quelle tension alternative est-on en haute tension (HTA) ?", ["1 000 V", "50 V", "230 V", "400 V"], "Au-dessus de 1 000 V en alternatif, on est en haute tension (HTA, jusqu’à 50 kV)."],
-  ["Un transformateur de néon délivre 5 à 15 kV. Il est donc en :", ["haute tension (HT)", "basse tension (BT)", "très basse tension (TBT)", "tension nulle"], "5 à 15 kV dépasse largement 1 000 V : c’est de la haute tension. D’où la cage et les précautions."],
-  ["Une ligne à 400 kV est en très haute tension. Quel est le terme officiel ?", ["HTB", "HTA", "BTB", "TBT"], "On dit souvent THT, mais le terme officiel est HTB (au-dessus de 50 kV en alternatif)."],
-  ["Un ruban LED de vitrine alimenté en 12 V est en :", ["TBT", "BT", "HT", "THT"], "12 V est sous les 50 V : très basse tension."],
-  ["Pourquoi fermer la cage avant d’allumer le transfo néon ?", ["Pour qu’aucune partie sous haute tension ne soit accessible", "Pour garder la chaleur", "Pour avoir une plus belle couleur", "Pour économiser l’électricité"], "La cage protège du contact avec les parties sous haute tension (risque d’électrisation)."],
-  ["Avant d’intervenir sur un tube ou un transfo néon, il faut :", ["couper, consigner et vérifier l’absence de tension", "juste éteindre l’interrupteur", "toucher le fil pour tester", "porter des gants de cuisine"], "On coupe, on consigne, puis on vérifie l’absence de tension (VAT) avant toute intervention."]
-];
-
-function quiz() {
-  cancelAnimationFrame(raf);
-  let n = 0, ok = 0;
-
-  function q() {
-    const d = QZ[n];
-    const ix = shuffle([0, 1, 2, 3]);
-    let h = '<div class="card">' + BK + "<h3>🔌 Quiz tension · " + (n + 1) + "/10</h3><p>" + d[0] + "</p>";
-    ix.forEach((i) => {
-      h += '<button type="button" class="opt" data-i="' + i + '">' + d[1][i] + "</button>";
-    });
-    h += '<div class="msg" id="m"></div></div>';
-    app.innerHTML = h;
-
-    let done = false;
-    app.querySelectorAll("[data-i]").forEach((b) => {
-      b.onclick = () => {
-        if (done) return;
-        done = true;
-        const g = +b.dataset.i === 0;
-        if (g) {
-          ok++;
-          b.classList.add("ok");
-        } else {
-          b.style.borderColor = "var(--ko)";
-        }
-        $("m").innerHTML = (g ? "✅ " : "❌ La bonne réponse : <b>" + d[1][0] + "</b>. ") + d[2] + '<div class="row"><button type="button" id="nx">' + (n < 9 ? "Question suivante" : "Terminer") + "</button></div>";
-        $("nx").onclick = () => {
-          n++;
-          if (n < 10) {
-            q();
-          } else {
-            app.innerHTML = '<div class="card">' + BK + '<h3>🔌 Quiz tension</h3><div class="msg" id="m"></div></div>';
-            fin("d", ok * 10, "Tu as " + ok + " bonnes réponses sur 10.");
-          }
-        };
-      };
-    });
-  }
-  q();
-}
-
-/* ---------- Mode CCF ---------- */
-const CR = [
-  "Prépare son poste et respecte les règles de sécurité (cage fermée, protections)",
-  "Réalise l’échenillage de l’adhésif avec soin et précision",
-  "Chauffe, cintre et souffle un tube de verre néon",
-  "Teste l’installation haute tension en sécurité (gaz, tension)",
-  "Justifie ses choix avec le vocabulaire technique (verre, PMMA…)",
-  "Distingue les domaines de tension (TBT, BT, HT, THT) et en connaît les risques"
-];
-const LV = ["Non acquis", "En cours", "Acquis", "Maîtrisé"];
-
-function ccf() {
-  cancelAnimationFrame(raf);
-  const f = (v) => (v === null ? "non passé" : v + "/100");
-  let h = '<div class="card">' + BK + '<h3>📋 Mode CCF</h3><p>Tu es l’évaluateur : c’est toi qui notes. Fais passer les ateliers au candidat, puis remplis la grille.</p><input id="cn" aria-label="Nom du candidat" placeholder="Nom du candidat" style="margin-bottom:8px"><input id="ce" aria-label="Évaluateur" placeholder="Évaluateur" style="margin-bottom:8px"><p><b>Résultats en jeu</b> : signalétique ' + f(S.a) + " · soufflage " + f(S.b) + " · cage " + f(S.c) + " · quiz tension " + f(S.d) + " · question du prof (PMMA) : " + (S.egg ? "réussie ✔" : "non réussie") + "</p><h4>Grille d’évaluation</h4>";
-  CR.forEach((c, i) => {
-    h += '<p style="margin:10px 0 4px"><label for="q' + i + '">' + (i + 1) + ". " + c + '</label></p><select id="q' + i + '">' + LV.map((l, j) => '<option value="' + j + '">' + l + "</option>").join("") + "</select>";
-  });
-  h += '<p style="margin:12px 0 4px"><label for="co">Observations</label></p><textarea id="co" rows="3"></textarea><div class="row"><button type="button" id="cb">Calculer la note</button></div><div class="msg" id="m"></div></div>';
-  app.innerHTML = h;
-
-  $("cb").onclick = () => {
-    let t = 0, l = "";
-    CR.forEach((c, i) => {
-      const v = +$("q" + i).value;
-      t += v;
-      l += (i + 1) + ". " + c + " : " + LV[v] + "\n";
-    });
-    const note = Math.round((t / (CR.length * 3)) * 200) / 10;
-    const bilan = "CCF – Enseigne et signalétique\nCandidat : " + ($("cn").value.trim() || "—") + "\nÉvaluateur : " + ($("ce").value.trim() || "—") + "\n\n" + l + "\nJeu : signalétique " + f(S.a) + ", soufflage " + f(S.b) + ", cage " + f(S.c) + ", quiz tension " + f(S.d) + ", PMMA " + (S.egg ? "ok" : "non") + "\nObservations : " + ($("co").value.trim() || "—") + "\n\nNOTE : " + note + "/20";
-
-    $("m").innerHTML = '<b>Note : ' + note + '/20</b><br><textarea id="bi" rows="9" readonly aria-label="Bilan CCF" style="margin-top:8px">' + bilan.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</textarea><div class="row"><button type="button" id="cp">Copier le bilan</button></div>';
-    $("cp").onclick = function () {
-      const btn = this;
-      const x = $("bi");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(bilan).then(() => {
-          btn.textContent = "Copié ✔";
-        }).catch(() => {
-          x.select();
-          try { document.execCommand("copy"); btn.textContent = "Copié ✔"; } catch (_) {}
-        });
-      } else {
-        x.select();
-        try { document.execCommand("copy"); btn.textContent = "Copié ✔"; } catch (_) {}
-      }
-    };
-  };
-}
-
-/* ---------- Easter egg : le prof ---------- */
-function prof() {
-  const d = document.createElement("div");
-  d.className = "ov";
-  d.innerHTML = '<div class="card" style="max-width:420px;width:100%"><div class="big">👨‍🏫</div><p><b>Le prof :</b> « Tiens, un élève dans l’atelier ! Dites-moi, que signifie <b>PMMA</b> ? »</p><input id="pa" aria-label="Réponse sur le PMMA" placeholder="Ta réponse…" autocomplete="off"><div class="msg" id="pt"></div><div class="row"><button type="button" id="pv">Répondre</button><button type="button" class="ghost" id="px">Fuir</button></div></div>';
-  document.body.appendChild(d);
-  const pa = $("pa");
-  pa.focus();
-
-  function chk() {
-    const n = pa.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    const t = $("pt");
-    if (/methacrylate/.test(n)) {
-      S.egg = true;
-      t.innerHTML = "🎉 « Exactement ! <b>Polyméthacrylate de méthyle</b>, c’est l’acrylique, aussi appelé plexiglas. Dix sur dix ! »";
-      $("pv").style.display = "none";
-      $("px").textContent = "Merci, monsieur";
-    } else if (/acryl|plexi/.test(n)) {
-      t.textContent = "🤔 « Oui, c’est de l’acrylique… mais je veux le nom complet : poly… quoi ? »";
-    } else {
-      t.textContent = "😠 « Révisez votre cours, jeune apprenti ! Indice : c’est le plexiglas. »";
-    }
-  }
-
-  $("pv").onclick = chk;
-  pa.onkeydown = (e) => {
-    if (e.key === "Enter") chk();
-  };
-  $("px").onclick = () => {
-    d.remove();
-    hub();
-  };
-}
-
-hub();
-</script>
-</body>
-</html>
+  let lt = t0, bm = "";
+  app.innerHTML = '<div class="card">' + BK + '<h3>🔥 Soufflage néon · mode facile</h3><p>Maintiens <b>Chauffer</b> jusqu’à la zone verte (550–850 °C), puis <b>Cintrer</b>. Ensuite, <b>souffle</b> quand
