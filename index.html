@@ -58,7 +58,7 @@ function hub(){cancelAnimationFrame(raf);var ks=["a","b","c","d"],all=ks.every(f
 var F={O:["01110","10001","10001","10001","10001","10001","01110"],P:["11110","10001","10001","11110","10000","10000","10000"],E:["11111","10000","10000","11110","10000","10000","11111"],N:["10001","11001","10101","10101","10011","10001","10001"]};
 function weed(){var w="OPEN",C=25,R=9,left=0,err=0,g="";
  for(var r=0;r<R;r++)for(var c=0;c<C;c++){var L=0;if(r>=1&&r<=7&&c>=1){var i=Math.floor((c-1)/6),x=(c-1)%6;if(x<5&&i<4&&F[w[i]][r-1][x]==="1")L=1}if(!L)left++;g+='<i data-l="'+L+'"></i>'}
- app.innerHTML='<div class="card">'+BK+'<h3>✂️ Échenillage</h3><p>Le plotter a découpé « OPEN » dans l’adhésif. Avec le crochet 🪝, <b>glisse sur les chutes</b> (zone foncée) pour les retirer. Ne touche pas aux lettres (zone claire) !</p><div class="gr" id="gr" style="grid-template-columns:repeat('+C+',1fr)">'+g+'</div><div class="msg" id="m">Chutes restantes : '+left+'</div></div>';
+ app.innerHTML='<div class="card">'+BK+'<h3>✂️ Échenillage</h3><p>Le plotter a découpé « OPEN » dans l’adhésif. Avec le cutter 🪝, <b>glisse sur les chutes</b> (zone foncée) pour les retirer. Ne touche pas aux lettres (zone claire) !</p><div class="gr" id="gr" style="grid-template-columns:repeat('+C+',1fr)">'+g+'</div><div class="msg" id="m">Chutes restantes : '+left+'</div></div>';
  var dn=false,gr=$("gr");
  function hit(e){if(!dn)return;var el=document.elementFromPoint(e.clientX,e.clientY);if(!el||el.parentNode!==gr||el.className)return;
   if(el.dataset.l==="0"){el.className="p";left--}else{el.className="t";err++}
